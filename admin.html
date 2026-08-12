@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin | Mr. Glass</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+    <!-- ===================== LOGIN ===================== -->
+    <div class="admin-login" id="adminLogin">
+        <form class="admin-login-box" id="adminLoginForm">
+            <span class="logo" style="justify-content:center; margin-bottom:1rem;">
+                <span class="logo-mark"><i data-icon="glass-water"></i></span>
+                <span>MR.GLASS</span>
+            </span>
+
+            <h1 class="dialog-title">Painel do administrador</h1>
+            <p class="dialog-description">Acesso restrito ao dono da loja.</p>
+
+            <div style="margin: 1.5rem 0 0.75rem;">
+                <input type="password" class="input" id="adminPassword" placeholder="Senha administrativa"
+                       autocomplete="current-password" required style="text-align:center;">
+            </div>
+
+            <div class="admin-alert admin-alert-error" id="adminLoginError" hidden></div>
+
+            <button type="submit" class="btn btn-default btn-block">
+                <i data-icon="lock"></i>
+                Entrar
+            </button>
+
+            <div class="admin-alert admin-alert-warning" id="adminLoginHint" hidden style="margin-top:1rem;">
+                <i data-icon="info" class="icon-sm"></i>
+                <span>Primeiro acesso — a senha padrão é <code>mrglass2026</code>. Troque em Configurações assim que entrar.</span>
+            </div>
+
+            <a href="index.html" class="admin-back-link">
+                <i data-icon="arrow-left" class="icon-sm"></i>
+                Voltar para a loja
+            </a>
+        </form>
+    </div>
+
+    <!-- ===================== PAINEL ===================== -->
+    <div class="admin-shell" id="adminShell" hidden>
+
+        <header class="admin-header">
+            <a href="index.html" class="logo">
+                <span class="logo-mark"><i data-icon="glass-water"></i></span>
+                <span>MR.GLASS</span>
+                <span class="badge badge-outline">Admin</span>
+            </a>
+
+            <div class="admin-header-actions">
+                <span class="badge badge-outline" id="adminSyncState"></span>
+                <a href="index.html" target="_blank" class="btn btn-outline btn-sm">
+                    <i data-icon="eye"></i>
+                    Ver loja
+                </a>
+                <button class="btn btn-ghost btn-sm" id="btnLogout">
+                    <i data-icon="log-out"></i>
+                    Sair
+                </button>
+            </div>
+        </header>
+
+        <nav class="admin-tabs">
+            <button class="admin-tab active" data-tab="produtos"><i data-icon="package"></i>Produtos</button>
+            <button class="admin-tab" data-tab="reels"><i data-icon="film"></i>Reels</button>
+            <button class="admin-tab" data-tab="avisos"><i data-icon="megaphone"></i>Avisos do topo</button>
+            <button class="admin-tab" data-tab="config"><i data-icon="settings-2"></i>Configurações</button>
+        </nav>
+
+        <main class="admin-main">
+
+            <!-- ---------- PRODUTOS ---------- -->
+            <section class="admin-panel active" id="tab-produtos">
+                <div class="admin-grid">
+                    <div>
+                        <div class="admin-section-head">
+                            <h2>Catálogo <span class="badge badge-secondary" id="productCount">0</span></h2>
+                            <button class="btn btn-default btn-sm" id="btnNewProduct">
+                                <i data-icon="plus"></i>
+                                Novo
+                            </button>
+                        </div>
+                        <div class="admin-list" id="adminProductList"></div>
+                    </div>
+
+                    <form class="card admin-card" id="productForm">
+                        <div class="admin-section-head">
+                            <h2 id="productFormTitle">Novo produto</h2>
+                            <span class="badge badge-outline" id="productFormId"></span>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fName">Nome do produto</label>
+                            <input type="text" class="input" id="fName" required placeholder="Ex.: Piteira Transparente">
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fDescription">Descrição</label>
+                            <textarea class="textarea" id="fDescription" rows="3" placeholder="Como o produto aparece no card da loja."></textarea>
+                        </div>
+
+                        <div class="admin-row">
+                            <div class="admin-field">
+                                <label class="label" for="fCategory">Linha</label>
+                                <select class="select" id="fCategory"></select>
+                            </div>
+                            <div class="admin-field">
+                                <label class="label" for="fStatus">Status</label>
+                                <select class="select" id="fStatus">
+                                    <option value="ativo">Ativo</option>
+                                    <option value="esgotado">Esgotado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fImage">Imagem (link ou upload)</label>
+                            <input type="text" class="input" id="fImage" placeholder="assets/images/piteira_slim.jpg ou https://...">
+                            <div class="admin-image-row">
+                                <input type="file" id="fImageUpload" accept="image/*" hidden>
+                                <button type="button" class="btn btn-outline btn-sm" id="btnUploadImage">
+                                    <i data-icon="upload"></i>
+                                    Enviar imagem
+                                </button>
+                                <img class="admin-image-preview" id="imagePreview" alt="Pré-visualização" style="display:none">
+                            </div>
+                            <small class="form-hint">A imagem enviada é reduzida para no máximo 900px e guardada junto com o catálogo.</small>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fBadge">Selo do card (opcional)</label>
+                            <input type="text" class="input" id="fBadge" placeholder="Ex.: Linha Atacado">
+                            <small class="form-hint">Exibido como badge de contorno sobre a foto.</small>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label">Comprimentos disponíveis</label>
+                            <div class="admin-checks" id="fLengths"></div>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label">Diâmetros disponíveis</label>
+                            <div class="admin-checks" id="fDiameters"></div>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label">Tipos de bocal</label>
+                            <div class="admin-checks" id="fMouthpieces"></div>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label">Tabela de preços por quantidade</label>
+                            <small class="form-hint" style="margin-bottom:0.75rem;">
+                                Uma tabela por comprimento. Cada faixa vale a partir da quantidade indicada até a
+                                próxima. A menor quantidade define o pedido mínimo.
+                            </small>
+                            <div id="fPriceTiers" class="admin-tier-editor"></div>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fQtyStep">Passo dos botões +/− na loja</label>
+                            <input type="number" class="input" id="fQtyStep" min="1" step="1" value="1">
+                            <small class="form-hint">Ex.: 50 para produtos vendidos de 50 em 50 unidades.</small>
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <button type="submit" class="btn btn-default">
+                                <i data-icon="save"></i>
+                                Salvar produto
+                            </button>
+                            <button type="button" class="btn btn-outline" id="btnCancelEdit">Cancelar</button>
+                            <button type="button" class="btn btn-destructive" id="btnDeleteProduct" hidden>
+                                <i data-icon="trash-2"></i>
+                                Excluir
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ---------- REELS ---------- -->
+            <section class="admin-panel" id="tab-reels">
+                <div class="admin-grid">
+                    <div>
+                        <div class="admin-section-head">
+                            <h2>MrGlass TV <span class="badge badge-secondary" id="reelCount">0</span></h2>
+                            <button class="btn btn-default btn-sm" id="btnNewReel">
+                                <i data-icon="plus"></i>
+                                Novo Reel
+                            </button>
+                        </div>
+                        <div class="admin-list" id="adminReelList"></div>
+                    </div>
+
+                    <form class="card admin-card" id="reelForm">
+                        <div class="admin-section-head">
+                            <h2 id="reelFormTitle">Novo Reel</h2>
+                            <span class="badge badge-outline" id="reelFormId"></span>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="rTitle">Título</label>
+                            <input type="text" class="input" id="rTitle" required placeholder="Ex.: Sopro no maçarico">
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="rUrl">Link do vídeo</label>
+                            <input type="text" class="input" id="rUrl" placeholder="Cole o link do Reel do Instagram, do YouTube ou de um .mp4">
+                            <div class="admin-alert" id="rUrlState"></div>
+                            <small class="form-hint">
+                                Aceita <strong>Instagram</strong> (/reel/, /p/, /tv/), <strong>YouTube</strong>
+                                (link normal, youtu.be ou Shorts) e arquivo <strong>.mp4 / .webm</strong> direto.
+                            </small>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="rDescription">Descrição</label>
+                            <textarea class="textarea" id="rDescription" rows="3" placeholder="O que aparece no vídeo."></textarea>
+                        </div>
+
+                        <div class="admin-row">
+                            <div class="admin-field">
+                                <label class="label" for="rCategory">Categoria</label>
+                                <select class="select" id="rCategory"></select>
+                            </div>
+                            <div class="admin-field">
+                                <label class="label" for="rStatus">Status</label>
+                                <select class="select" id="rStatus">
+                                    <option value="ativo">Publicado</option>
+                                    <option value="oculto">Oculto</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="rProduct">Produto do vídeo</label>
+                            <select class="select" id="rProduct"></select>
+                            <small class="form-hint">Define para onde o botão “Ver produto do vídeo” leva. Em “Nenhum”, o botão some.</small>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="rThumbnail">Capa (opcional)</label>
+                            <input type="text" class="input" id="rThumbnail" placeholder="Link da imagem de capa">
+                            <div class="admin-image-row">
+                                <input type="file" id="rThumbUpload" accept="image/*" hidden>
+                                <button type="button" class="btn btn-outline btn-sm" id="btnUploadThumb">
+                                    <i data-icon="image"></i>
+                                    Enviar capa
+                                </button>
+                                <img class="admin-image-preview admin-thumb-9x16" id="reelThumbPreview" alt="Capa do Reel" style="display:none">
+                            </div>
+                            <small class="form-hint">Vídeos do YouTube pegam a capa sozinhos. Instagram exige capa manual.</small>
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <button type="submit" class="btn btn-default">
+                                <i data-icon="save"></i>
+                                Salvar Reel
+                            </button>
+                            <button type="button" class="btn btn-outline" id="btnCancelReel">Cancelar</button>
+                            <button type="button" class="btn btn-destructive" id="btnDeleteReel" hidden>
+                                <i data-icon="trash-2"></i>
+                                Excluir
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ---------- AVISOS ---------- -->
+            <section class="admin-panel" id="tab-avisos">
+                <div class="card admin-card" style="max-width: 44rem;">
+                    <div class="admin-section-head">
+                        <h2>Avisos do topo</h2>
+                        <button class="btn btn-outline btn-sm" id="btnAddAnnouncement">
+                            <i data-icon="plus"></i>
+                            Adicionar
+                        </button>
+                    </div>
+                    <p class="form-hint" style="margin-bottom:1rem;">Cada linha vira um aviso na barra do topo da loja. Deixe em branco para remover.</p>
+
+                    <div id="announcementList" class="admin-announcement-list"></div>
+
+                    <div class="admin-preview">
+                        <span class="admin-preview-label">Pré-visualização</span>
+                        <div class="announcement-bar" id="announcementPreview" style="border-radius: var(--radius);"></div>
+                    </div>
+
+                    <div class="admin-form-actions">
+                        <button type="button" class="btn btn-default" id="btnSaveAnnouncements">
+                            <i data-icon="save"></i>
+                            Salvar avisos
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ---------- CONFIGURAÇÕES ---------- -->
+            <section class="admin-panel" id="tab-config">
+                <div class="admin-config-grid">
+
+                    <form class="card admin-card" id="contactForm">
+                        <h2>Contato e recebimento</h2>
+
+                        <div class="admin-field">
+                            <label class="label" for="fWhatsapp">WhatsApp de vendas</label>
+                            <input type="text" class="input" id="fWhatsapp" placeholder="5561999533193" inputmode="numeric">
+                            <small class="form-hint">Só números, com código do país e DDD. Ex.: <code>5561999533193</code>.</small>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fPixKey">Chave PIX</label>
+                            <input type="text" class="input" id="fPixKey" placeholder="CNPJ, e-mail, telefone ou chave aleatória">
+                            <small class="form-hint">Enviada junto do pedido quando o cliente escolhe PIX integral.</small>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fShipping">Texto de frete</label>
+                            <input type="text" class="input" id="fShipping" placeholder="Frete por conta do cliente">
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fDispatch">Texto de envio</label>
+                            <input type="text" class="input" id="fDispatch" placeholder="O envio é feito apenas após o pagamento total do pedido">
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <button type="submit" class="btn btn-default"><i data-icon="save"></i>Salvar</button>
+                        </div>
+                    </form>
+
+                    <form class="card admin-card" id="socialProofForm">
+                        <h2>Prova social na vitrine</h2>
+                        <div class="admin-alert admin-alert-warning">
+                            <i data-icon="triangle-alert" class="icon-sm"></i>
+                            <span>Estes avisos são <strong>gerados pelo site</strong> e não refletem pedidos reais.
+                            Anunciar venda que não aconteceu é publicidade enganosa (CDC, art. 37).</span>
+                        </div>
+
+                        <label class="admin-check admin-check-block">
+                            <input type="checkbox" id="fSocialEnabled">
+                            <span>Exibir avisos de pedidos recentes</span>
+                        </label>
+
+                        <div class="admin-row" style="margin-top:1rem;">
+                            <div class="admin-field">
+                                <label class="label" for="fSocialMin">Intervalo mínimo (s)</label>
+                                <input type="number" class="input" id="fSocialMin" min="5" step="1">
+                            </div>
+                            <div class="admin-field">
+                                <label class="label" for="fSocialMax">Intervalo máximo (s)</label>
+                                <input type="number" class="input" id="fSocialMax" min="10" step="1">
+                            </div>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fSocialCities">Cidades (uma por linha)</label>
+                            <textarea class="textarea" id="fSocialCities" rows="6" placeholder="Belo Horizonte/MG"></textarea>
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <button type="submit" class="btn btn-default"><i data-icon="save"></i>Salvar</button>
+                        </div>
+                    </form>
+
+                    <form class="card admin-card" id="passwordForm">
+                        <h2>Senha do painel</h2>
+                        <div class="admin-alert admin-alert-warning">
+                            <i data-icon="triangle-alert" class="icon-sm"></i>
+                            <span>Esta senha roda no navegador e protege contra acesso casual. Ela <strong>não</strong>
+                            substitui um login de servidor: quem abrir o código-fonte consegue contornar.</span>
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fNewPassword">Nova senha</label>
+                            <input type="password" class="input" id="fNewPassword" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fConfirmPassword">Repetir nova senha</label>
+                            <input type="password" class="input" id="fConfirmPassword" autocomplete="new-password">
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <button type="submit" class="btn btn-default"><i data-icon="key-round"></i>Trocar senha</button>
+                        </div>
+                    </form>
+
+                    <form class="card admin-card" id="syncForm">
+                        <h2>Sincronização remota (opcional)</h2>
+                        <p class="form-hint" style="margin-bottom:1rem;">
+                            Sem preencher isto, a loja funciona 100% neste navegador (LocalStorage). Com um projeto
+                            Supabase configurado, o catálogo pode ser enviado e baixado entre dispositivos.
+                        </p>
+
+                        <div class="admin-field">
+                            <label class="label" for="fSyncUrl">URL do projeto</label>
+                            <input type="text" class="input" id="fSyncUrl" placeholder="https://xxxxxxxx.supabase.co">
+                        </div>
+
+                        <div class="admin-field">
+                            <label class="label" for="fSyncKey">Chave anônima (anon key)</label>
+                            <input type="password" class="input" id="fSyncKey" placeholder="eyJhbGciOi...">
+                        </div>
+
+                        <div class="admin-row">
+                            <div class="admin-field">
+                                <label class="label" for="fSyncTable">Tabela</label>
+                                <input type="text" class="input" id="fSyncTable" placeholder="mrglass_store">
+                            </div>
+                            <div class="admin-field">
+                                <label class="label" for="fSyncRow">ID da linha</label>
+                                <input type="number" class="input" id="fSyncRow" value="1" min="1">
+                            </div>
+                        </div>
+
+                        <details class="admin-details">
+                            <summary>SQL para criar a tabela no Supabase</summary>
+<pre>create table if not exists mrglass_store (
+  id         bigint primary key,
+  catalog    jsonb not null default '[]',
+  reels      jsonb not null default '[]',
+  settings   jsonb not null default '{}',
+  updated_at timestamptz default now()
+);</pre>
+                            <p class="form-hint">
+                                Defina as políticas de RLS antes de publicar: leitura pública e escrita apenas
+                                autenticada. Com a chave anônima sozinha, qualquer visitante consegue escrever.
+                            </p>
+                        </details>
+
+                        <div class="admin-form-actions">
+                            <button type="submit" class="btn btn-outline"><i data-icon="save"></i>Salvar conexão</button>
+                            <button type="button" class="btn btn-default" id="btnSyncPush"><i data-icon="upload"></i>Enviar</button>
+                            <button type="button" class="btn btn-outline" id="btnSyncPull"><i data-icon="download"></i>Baixar</button>
+                        </div>
+                        <div class="admin-alert" id="syncLog" hidden></div>
+                    </form>
+
+                    <div class="card admin-card">
+                        <h2>Backup e restauração</h2>
+                        <p class="form-hint" style="margin-bottom:1rem;">Baixe um arquivo com todo o catálogo, os Reels e as configurações antes de mexidas grandes.</p>
+
+                        <div class="admin-form-actions">
+                            <button type="button" class="btn btn-outline" id="btnExport"><i data-icon="download"></i>Baixar backup</button>
+                            <input type="file" id="importFile" accept="application/json" hidden>
+                            <button type="button" class="btn btn-outline" id="btnImport"><i data-icon="upload"></i>Restaurar backup</button>
+                        </div>
+
+                        <hr class="separator" style="margin: 1.5rem 0;">
+
+                        <h3 style="font-size:0.875rem; font-weight:600; margin-bottom:0.375rem;">Padrão de fábrica</h3>
+                        <p class="form-hint" style="margin-bottom:1rem;">Apaga todas as edições e volta ao Catálogo Oficial 2026 original.</p>
+                        <div class="admin-form-actions">
+                            <button type="button" class="btn btn-destructive" id="btnFactoryReset">
+                                <i data-icon="rotate-ccw"></i>
+                                Restaurar padrão
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/icons.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

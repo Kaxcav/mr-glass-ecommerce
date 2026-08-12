@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Glass | Piteiras de Vidro Artesanais & Redução de Danos</title>
+    <meta name="description" content="Piteiras de vidro borossilicato soprado à mão. Preço por volume, desconto gradativo de até 20%, designs exclusivos e coleções Full Color. Compre no atacado com envio discreto para todo o Brasil.">
+    <meta name="keywords" content="piteira de vidro, piteira borossilicato, piteira artesanal, piteira atacado, glass tip, redução de danos, mr glass">
+
+    <!-- Open Graph SEO -->
+    <meta property="og:title" content="Mr. Glass | Piteiras de Vidro Artesanais">
+    <meta property="og:description" content="Sopro em vidro borossilicato, redução de danos e preço de atacado por volume.">
+    <meta property="og:image" content="assets/images/hero_banner.jpg">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Announcement bar (textos editáveis no Painel Admin) -->
+    <div class="announcement-bar" id="announcementBar"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-mark"><i data-icon="glass-water"></i></span>
+                <span>MR.GLASS</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#catalogo" class="active">Catálogo</a></li>
+                    <li><a href="#mrglass-tv">MrGlass TV</a></li>
+                    <li><a href="#reducao-danos">Redução de Danos</a></li>
+                    <li><a href="#como-limpar">Como Limpar</a></li>
+                    <li><a href="#avaliacoes">Avaliações</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-outline btn-icon cart-trigger" id="cartTrigger" aria-label="Abrir carrinho">
+                    <i data-icon="shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge badge-outline">
+                    <i data-icon="sparkles" class="icon-sm"></i>
+                    Vidro borossilicato 3.3
+                </span>
+
+                <h1 class="hero-title">
+                    Piteiras de vidro sopradas à mão, com <em>preço de atacado</em>.
+                </h1>
+
+                <p class="hero-description">
+                    35 modelos em catálogo, do tubo transparente às peças Full Color multitécnicas.
+                    Tabela por volume em cada produto e desconto gradativo de até 20% no total do pedido.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#catalogo" class="btn btn-default">
+                        Ver catálogo
+                        <i data-icon="arrow-right"></i>
+                    </a>
+                    <a href="#como-limpar" class="btn btn-outline">
+                        <i data-icon="droplets"></i>
+                        Guia de cuidados
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>35</h4>
+                        <p>Modelos no catálogo</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>R$ 3,50</h4>
+                        <p>Menor preço por unidade</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>20%</h4>
+                        <p>Desconto máximo</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <div class="hero-image-wrapper">
+                    <img src="assets/images/hero_banner.jpg" alt="Artesão soprando vidro no maçarico na bancada da Mr. Glass">
+                </div>
+                <div class="hero-badge-floating">
+                    <i data-icon="snowflake" class="icon-lg"></i>
+                    <div>
+                        <h5>Resfriamento térmico</h5>
+                        <p>Reduz até 60% da temperatura</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-bar container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <i data-icon="snowflake"></i>
+                <div>
+                    <h4>Fumaça fria</h4>
+                    <p>Resfriamento contínuo do fluxo de ar.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i data-icon="leaf"></i>
+                <div>
+                    <h4>Sabor inalterado</h4>
+                    <p>Vidro inerte que não solta resíduos.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i data-icon="refresh-cw"></i>
+                <div>
+                    <h4>100% reutilizável</h4>
+                    <p>Fácil higienização e durabilidade.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i data-icon="package"></i>
+                <div>
+                    <h4>Envio discreto</h4>
+                    <p>Caixa sem identificação externa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="catalog-section" id="catalogo">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Catálogo Oficial 2026</div>
+                <h2 class="section-title">Monte seu pedido e veja o preço por volume</h2>
+                <p>Escolha comprimento, diâmetro e tipo de bocal. O valor unitário cai automaticamente conforme a quantidade.</p>
+            </div>
+
+            <div class="filter-controls">
+                <div class="filter-row" id="sizeFilters">
+                    <span class="filter-label">
+                        <i data-icon="circle-dot" class="icon-sm"></i>
+                        Diâmetro
+                    </span>
+                    <!-- preenchido via JS -->
+                </div>
+
+                <div class="filter-row" id="categoryFilters">
+                    <span class="filter-label">
+                        <i data-icon="sliders-horizontal" class="icon-sm"></i>
+                        Linha
+                    </span>
+                    <!-- preenchido via JS -->
+                </div>
+
+                <div class="search-box">
+                    <i data-icon="search"></i>
+                    <input type="text" class="input" id="searchInput" placeholder="Buscar modelo...">
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- preenchido via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- MrGlass TV -->
+    <section class="reels-section" id="mrglass-tv">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">MrGlass TV</div>
+                <h2 class="section-title">Reels do Maçarico</h2>
+                <p>Bastidores da produção, efeito da luz UV e tutoriais de limpeza — direto da bancada.</p>
+            </div>
+
+            <div class="reel-filters" id="reelFilters"></div>
+            <div class="reels-track" id="reelsTrack"></div>
+        </div>
+    </section>
+
+    <!-- Redução de danos -->
+    <section class="harm-reduction container" id="reducao-danos">
+        <div class="section-header">
+            <div class="section-subtitle">Saúde &amp; performance</div>
+            <h2 class="section-title">Por que substituir a piteira de papel pelo vidro?</h2>
+        </div>
+        <div class="harm-grid">
+            <article class="harm-card">
+                <span class="harm-icon-wrapper"><i data-icon="shield-check" class="icon-lg"></i></span>
+                <h3>Redução real de danos</h3>
+                <p>A fumaça quente agride a mucosa da boca e da garganta. A piteira de vidro cria uma câmara de resfriamento que reduz significativamente a temperatura do ar inalado.</p>
+            </article>
+            <article class="harm-card">
+                <span class="harm-icon-wrapper"><i data-icon="glass-water" class="icon-lg"></i></span>
+                <h3>Sem cloro ou química</h3>
+                <p>Piteiras de papel comuns passam por branqueamento químico e soltam resíduos de celulose. O vidro de borossilicato é inerte e 100% puro.</p>
+            </article>
+            <article class="harm-card">
+                <span class="harm-icon-wrapper"><i data-icon="ban" class="icon-lg"></i></span>
+                <h3>Trava de impurezas</h3>
+                <p>Os sistemas de travas internas e espirais retêm o excesso de alcatrão e impedem que pequenos resíduos cheguem à sua boca.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Guia de limpeza (Accordion) -->
+    <section class="cleaning-section container" id="como-limpar">
+        <div class="cleaning-box">
+            <div class="section-header" style="margin-bottom: 1.5rem;">
+                <div class="section-subtitle">Manutenção descomplicada</div>
+                <h2 class="section-title">Como limpar sua piteira em 1 minuto</h2>
+                <p>Três passos, sem produto especial.</p>
+            </div>
+
+            <div class="accordion" id="cleaningAccordion">
+                <div class="accordion-item" data-state="open">
+                    <button class="accordion-trigger" type="button">
+                        <span style="display:flex; align-items:center; gap:0.75rem;">
+                            <span class="accordion-step">01</span>
+                            Imersão em álcool
+                        </span>
+                        <i data-icon="chevron-down" class="accordion-chevron"></i>
+                    </button>
+                    <div class="accordion-panel"><div>
+                        <p class="accordion-content">Coloque a piteira num pote hermético com álcool isopropílico 70% ou mais. Deixe submersa por alguns minutos para o alcatrão soltar das paredes internas.</p>
+                    </div></div>
+                </div>
+
+                <div class="accordion-item" data-state="closed">
+                    <button class="accordion-trigger" type="button">
+                        <span style="display:flex; align-items:center; gap:0.75rem;">
+                            <span class="accordion-step">02</span>
+                            Chacoalhada com sal grosso
+                        </span>
+                        <i data-icon="chevron-down" class="accordion-chevron"></i>
+                    </button>
+                    <div class="accordion-panel"><div>
+                        <p class="accordion-content">Adicione uma pitada de sal grosso no pote e chacoalhe por 30 segundos. O atrito dos grãos limpa as travas internas onde a escova não alcança.</p>
+                    </div></div>
+                </div>
+
+                <div class="accordion-item" data-state="closed">
+                    <button class="accordion-trigger" type="button">
+                        <span style="display:flex; align-items:center; gap:0.75rem;">
+                            <span class="accordion-step">03</span>
+                            Enxágue e secagem
+                        </span>
+                        <i data-icon="chevron-down" class="accordion-chevron"></i>
+                    </button>
+                    <div class="accordion-panel"><div>
+                        <p class="accordion-content">Enxágue bem em água corrente para remover todo o álcool e o sal. Seque com papel toalha ou flanela de microfibra e a peça volta transparente como nova.</p>
+                    </div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avaliações -->
+    <section class="reviews-section container" id="avaliacoes">
+        <div class="section-header">
+            <div class="section-subtitle">Feedback dos clientes</div>
+            <h2 class="section-title">Quem revende, recomenda</h2>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">
+                        <span class="logo-mark"><i data-icon="glass-water"></i></span>
+                        <span>MR.GLASS</span>
+                    </a>
+                    <p>Marca brasileira sediada em Brasília — DF, especializada em piteiras de vidro borossilicato artesanais. Todas as peças são produzidas manualmente.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Navegação</h4>
+                    <ul class="footer-links">
+                        <li><a href="#catalogo">Catálogo completo</a></li>
+                        <li><a href="#mrglass-tv">MrGlass TV</a></li>
+                        <li><a href="#reducao-danos">Redução de danos</a></li>
+                        <li><a href="#como-limpar">Guia de limpeza</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Linhas</h4>
+                    <ul class="footer-links">
+                        <li><a href="#catalogo">Transparente (4–8mm)</a></li>
+                        <li><a href="#catalogo">Black 6mm</a></li>
+                        <li><a href="#catalogo">Bocais trabalhados</a></li>
+                        <li><a href="#catalogo">Full Color 8cm</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Atendimento</h4>
+                    <p>Segunda a sexta — 09h às 18h</p>
+                    <a href="https://instagram.com/mr.glasss.co" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                        <i data-icon="instagram"></i>
+                        @mr.glasss.co
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 Mr. Glass. Venda proibida para menores de 18 anos.</div>
+                <div class="footer-bottom-right">
+                    <span>Pagamento via PIX — integral ou 50% + 50%</span>
+                    <a href="admin.html" class="admin-link">
+                        <i data-icon="settings-2" class="icon-sm"></i>
+                        Painel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sheet: carrinho -->
+    <div class="overlay" id="cartOverlay"></div>
+    <aside class="sheet" id="cartDrawer" aria-label="Carrinho de compras">
+        <header class="sheet-header">
+            <h3 class="sheet-title">
+                <i data-icon="shopping-bag"></i>
+                Seu pedido
+                <span class="badge badge-secondary" id="cartCountHeader">0</span>
+            </h3>
+            <button class="btn btn-ghost btn-icon-sm" id="closeCartBtn" aria-label="Fechar carrinho">
+                <i data-icon="x"></i>
+            </button>
+        </header>
+
+        <div class="discount-bar">
+            <div class="discount-text" id="discountProgressText"></div>
+            <div class="progress">
+                <div class="progress-indicator" id="progressFill"></div>
+            </div>
+            <div class="discount-scale">
+                <span>5% · 5k</span>
+                <span>10% · 10k</span>
+                <span>15% · 15k</span>
+                <span>20% · 20k</span>
+            </div>
+        </div>
+
+        <div class="sheet-body" id="cartBody"></div>
+
+        <footer class="sheet-footer">
+            <div class="payment-modes">
+                <span class="payment-modes-label">Modalidade de pagamento</span>
+
+                <button class="payment-mode-btn active" data-payment="integral">
+                    <span class="payment-mode-radio"></span>
+                    <span class="payment-mode-info">
+                        <strong>100% PIX integral</strong>
+                        <small>Envio imediato se houver estoque</small>
+                    </span>
+                </button>
+
+                <button class="payment-mode-btn" data-payment="split">
+                    <span class="payment-mode-radio"></span>
+                    <span class="payment-mode-info">
+                        <strong>50% entrada + 50% na finalização</strong>
+                        <small>A entrada inicia a fabricação; o saldo é pago antes do envio</small>
+                    </span>
+                </button>
+
+                <div class="payment-split-detail" id="paymentSplitDetail" hidden></div>
+            </div>
+
+            <div class="cart-summary-line">
+                <span>Peças no pedido</span>
+                <span id="cartUnits">0 un.</span>
+            </div>
+            <div class="cart-summary-line">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">R$ 0,00</span>
+            </div>
+            <div class="cart-summary-line discount" id="cartDiscountLine" hidden>
+                <span id="cartDiscountLabel">Desconto gradativo</span>
+                <span id="cartDiscount">− R$ 0,00</span>
+            </div>
+            <div class="cart-summary-line total">
+                <span>Total</span>
+                <span id="cartTotal">R$ 0,00</span>
+            </div>
+
+            <p class="cart-terms">
+                <i data-icon="truck" class="icon-sm"></i>
+                Frete por conta do cliente · envio após o pagamento total
+            </p>
+
+            <button class="btn btn-default btn-block btn-lg" id="checkoutBtn" style="margin-top: 0.75rem;">
+                <i data-icon="message-circle"></i>
+                Finalizar via WhatsApp
+            </button>
+        </footer>
+    </aside>
+
+    <!-- Dialog: player de Reel -->
+    <div class="overlay dialog reel-dialog" id="reelModal">
+        <div class="dialog-content">
+            <button class="dialog-close" id="reelCloseBtn" aria-label="Fechar player">
+                <i data-icon="x"></i>
+            </button>
+            <div class="reel-stage" id="reelStage"></div>
+            <div class="reel-meta">
+                <span class="badge badge-outline reel-category" id="reelModalCategory"></span>
+                <h3 id="reelModalTitle"></h3>
+                <p id="reelModalDescription"></p>
+                <button class="btn btn-default reel-cta" id="reelProductBtn" hidden>
+                    Ver produto do vídeo
+                    <i data-icon="arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dialog: verificação de idade -->
+    <div class="overlay dialog" id="ageGateModal">
+        <div class="dialog-content">
+            <div class="dialog-body" style="text-align: center;">
+                <span class="age-gate-icon"><i data-icon="shield-alert" class="icon-lg"></i></span>
+                <h2 class="dialog-title">Verificação de idade</h2>
+                <p class="dialog-description" style="margin-bottom: 1.5rem;">
+                    Este site contém produtos destinados exclusivamente a maiores de 18 anos.
+                    Você possui 18 anos ou mais?
+                </p>
+                <div class="age-gate-buttons">
+                    <button class="btn btn-default" id="btnAgeVerifyYes">
+                        <i data-icon="check"></i>
+                        Sim, tenho 18+
+                    </button>
+                    <button class="btn btn-outline" id="btnAgeVerifyNo">Não</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="social-proof-container" id="socialProofContainer"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/icons.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
