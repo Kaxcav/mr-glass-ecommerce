@@ -24,10 +24,10 @@ const BOCAL_2 = ["Slim", "Flat"];
 const BOCAL_3 = ["Slim", "Flat", "Bolha"];
 
 const IMG = {
-    clear: "assets/images/piteira_slim.jpg",
-    black: "assets/images/piteira_artesanal.jpg",
-    color: "assets/images/piteira_uv.jpg",
-    kit: "assets/images/kit_limpeza.jpg"
+    clear: "assets/products/piteira-transparente.jpg",
+    black: "assets/products/piteira-black.jpg",
+    color: "assets/products/transp-bocal-color.jpg",
+    kit: "assets/products/kit-limpeza-isopropilico.jpg"
 };
 
 const DEFAULT_PRODUCTS = [
