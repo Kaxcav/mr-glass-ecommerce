@@ -1,0 +1,12 @@
+{
+  "name": "mr-glass-ecommerce",
+  "version": "1.0.0",
+  "description": "Mr. Glass E-Commerce - Piteiras de Vidro Artesanais",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "MrGlass",
+  "license": "ISC"
+}
